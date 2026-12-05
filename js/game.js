@@ -16,7 +16,9 @@ const finalScore = document.getElementById("finalScore");
 const resultKicker = document.getElementById("resultKicker");
 const resultHeading = document.getElementById("resultHeading");
 const resultDetail = document.getElementById("resultDetail");
-const W = 960, H = 540, GAME_SECONDS = 60;
+let W = 960;
+let H = 540;
+const GAME_SECONDS = 60;
 const COLORS = ["#4da6ff","#48d6d0","#62d78b","#f3d45b","#ff9c52","#ff657d","#a982ff","#e879d8"];
 let state = "title";
 let blocks = [];
@@ -33,11 +35,26 @@ let analyticsFinishSent = false;
 let playerName = "PLAYER";
 
 function resizeCanvas() {
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+
+  // PCは横長、スマホは縦長
+  W = isMobile ? 540 : 960;
+  H = isMobile ? 960 : 540;
+
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rect = canvas.getBoundingClientRect();
+
   canvas.width = Math.round(rect.width * dpr);
   canvas.height = Math.round(rect.height * dpr);
-  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+
+  ctx.setTransform(
+    canvas.width / W,
+    0,
+    0,
+    canvas.height / H,
+    0,
+    0
+  );
 }
 window.addEventListener("resize", resizeCanvas);
 
@@ -81,9 +98,17 @@ function resetGame() {
   combo = 0;
   bestCombo = 0;
   cameraOffset = 0;
-  const baseWidth = 260;
-  const baseX = (W - baseWidth) / 2;
-  blocks = [{ x: baseX, y: 455, w: baseWidth, h: 30, color: "#638cff" }];
+const baseWidth = W === 540 ? 300 : 260;
+const baseX = (W - baseWidth) / 2;
+const baseY = H - 85;
+
+blocks = [{
+  x: baseX,
+  y: baseY,
+  w: baseWidth,
+  h: 30,
+  color: "#638cff"
+}];
   spawnBlock();
 }
 function spawnBlock() {
@@ -199,7 +224,11 @@ function dropBlock() {
   if (active === null) {
     // タワーが画面上部に近づいたらカメラを追従させる
     const top = blocks[blocks.length - 1].y;
-    if (top - cameraOffset < 170) cameraOffset = top - 170;
+    const cameraTarget = H * 0.32;
+
+if (top - cameraOffset < cameraTarget) {
+  cameraOffset = top - cameraTarget;
+}
     spawnBlock();
   }
 }
