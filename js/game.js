@@ -106,27 +106,6 @@ function spawnBlock() {
   };
 }
 function startGame() {
-
-  if (!debug) {
-    debug = document.createElement("div");
-    debug.id = "canvasDebug";
-    debug.style.cssText = `
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      z-index: 999999;
-      background: white;
-      color: black;
-      padding: 12px;
-      font-size: 14px;
-      font-family: monospace;
-    `;
-    document.body.appendChild(debug);
-  }
-
-  debug.textContent = "START GAME実行確認";
-
-
   playerName = (playerNameInput.value || "PLAYER").trim().slice(0, 12) || "PLAYER";
 
   resetGame();
@@ -159,30 +138,8 @@ function startGame() {
 
     lastFrame = performance.now();
     requestAnimationFrame(loop);
-
-const pixel = ctx.getImageData(50, 50, 1, 1).data;
-
-const debug = document.createElement("div");
-debug.style.cssText = `
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  z-index: 99999;
-  background: white;
-  color: black;
-  padding: 10px;
-  font-size: 13px;
-`;
-debug.textContent =
-  `Canvas: ${canvas.width} × ${canvas.height} / ` +
-  `Pixel: ${Array.from(pixel).join(",")}`;
-
-document.body.appendChild(debug);
-
-
   });
-}
-function endGame(reason) {
+}function endGame(reason) {
   if (state !== "playing") return;
   state = "over";
   pauseButton.disabled = true;
