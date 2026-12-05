@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="BLOCK60 - 60秒間、ブロックを積み上げろ！">
+  <title>BLOCK60 | 60 SERIES</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">60</span><span>60 SERIES</span></div>
+    <div class="version">VER.1.0.0</div>
+  </header>
+
+  <section class="game-shell">
+    <div class="game-heading">
+      <div>
+        <p class="eyebrow">60 SECONDS STACKING CHALLENGE</p>
+        <h1>BLOCK <span>60</span></h1>
+        <p class="subtitle">ブロックを積み上げろ！</p>
+      </div>
+      <div class="status-badge"><i></i> ARCADE GAME</div>
+    </div>
+
+    <div class="arena-wrap">
+      <canvas id="gameCanvas" aria-label="ブロック積み上げゲーム"></canvas>
+
+      <div id="titleOverlay" class="overlay">
+        <div class="panel">
+          <p class="panel-kicker">60 SERIES / GAME 03</p>
+          <h2>STACK<br><span>THE BLOCKS</span></h2>
+          <p class="panel-copy">動くブロックをタイミングよく落として、60秒間積み上げろ。</p>
+          <label class="name-label" for="playerName">PLAYER NAME</label>
+          <input id="playerName" class="name-input" type="text" maxlength="12" placeholder="名前を入力" autocomplete="nickname">
+          <button id="startButton" class="primary-button">START GAME ▶</button>
+          <p class="control-hint">PC：クリック / SPACE　スマホ：タップ</p>
+        </div>
+      </div>
+
+      <div id="gameOverOverlay" class="overlay hidden">
+        <div class="panel compact">
+          <p id="resultKicker" class="panel-kicker">TIME UP!</p>
+          <h2 id="resultHeading">GAME <span>OVER</span></h2>
+          <p class="result-label">YOUR SCORE</p>
+          <strong id="finalScore" class="final-score">000</strong>
+          <p id="resultDetail" class="panel-copy">BLOCKS STACKED</p>
+          <div class="result-actions">
+            <button id="retryButton" class="primary-button">RETRY ▶</button>
+            <button id="titleButton" class="secondary-button">TITLE</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="panel compact">
+          <p class="panel-kicker">PAUSED</p>
+          <h2>GAME <span>PAUSED</span></h2>
+          <button id="resumeButton" class="primary-button">RESUME ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="below-arena">
+      <div class="control-note">CLICK / TAP / SPACE でブロックを落とす</div>
+      <button id="pauseButton" class="small-button" disabled>Ⅱ PAUSE</button>
+    </div>
+
+    <section class="ranking-panel">
+      <div class="ranking-heading">
+        <h2>WORLD RANKING</h2>
+        <span>TOP 5</span>
+      </div>
+      <div id="rankingList">ランキングを読み込み中...</div>
+      <button id="rankingRefreshButton" class="refresh-button">↻ REFRESH</button>
+    </section>
+  </section>
+
+  <footer><span>© 2026 60 SERIES</span><span>BLOCK 60</span></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/ranking.js"></script>
+<script src="js/game.js?v=2"></script>
+</body>
+</html>
